@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="nav">
-    <div class="brand">校园二手交易平台<span>campus_secondhand</span></div>
+    <div class="brand">校园二手交易平台<span>javaee_cd_2026_24110741082</span></div>
     <div class="menu">
         <a href="${pageContext.request.contextPath}/index.jsp">首页</a>
         <a class="on" href="${pageContext.request.contextPath}/goodsList">商品管理</a>

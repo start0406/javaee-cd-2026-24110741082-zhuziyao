@@ -16,7 +16,7 @@
 </head>
 <body>
 <div class="nav">
-    <div class="brand">校园二手交易平台<span>campus_secondhand</span></div>
+    <div class="brand">校园二手交易平台<span>javaee_cd_2026_24110741082</span></div>
     <div class="menu">
         <a class="on" href="${pageContext.request.contextPath}/index.jsp">首页</a>
         <a href="${pageContext.request.contextPath}/goodsList">商品管理</a>
@@ -38,7 +38,7 @@
 
     <div class="card">
         <h2>后台功能说明</h2>
-        <div class="sub">数据来源：MySQL campus_secondhand 库，DAO 层通过 JDBC 访问</div>
+        <div class="sub">数据来源：MySQL javaee_cd_2026_24110741082 库，DAO 层通过 JDBC 访问</div>
         <table>
             <tr><th style="width:180px">功能模块</th><th>说明</th></tr>
             <tr><td>商品管理</td><td>商品列表、审核通过与驳回、编辑、删除，对应 GoodsListServlet / GoodsAuditServlet / GoodsEditServlet / GoodsDeleteServlet</td></tr>

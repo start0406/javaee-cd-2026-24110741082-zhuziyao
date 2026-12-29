@@ -5,7 +5,7 @@
 -- 说明：数据用于本地联调与演示，生产环境不得直接使用其中的测试账号
 -- =====================================================================
 
-USE campus_secondhand;
+USE javaee_cd_2026_24110741082;
 
 -- 管理员账号（当前为明文口令，整改项见 docs/测试/缺陷登记.md D-05）
 INSERT INTO admin(username, password, real_name, create_time) VALUES

@@ -4,9 +4,9 @@
 -- 说明：本脚本只建库建表，初始化数据见 db/data.sql
 -- =====================================================================
 
-DROP DATABASE IF EXISTS campus_secondhand;
-CREATE DATABASE campus_secondhand DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE campus_secondhand;
+DROP DATABASE IF EXISTS javaee_cd_2026_24110741082;
+CREATE DATABASE javaee_cd_2026_24110741082 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE javaee_cd_2026_24110741082;
 
 -- 管理员表
 CREATE TABLE admin (

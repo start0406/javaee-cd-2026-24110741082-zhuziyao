@@ -11,7 +11,7 @@
 | 姓名 / 姓名拼音 | 朱自姚 / zhuziyao |
 | 题目类别 | 2 电子商务与在线交易 |
 | 题目名称 | 校园二手交易平台（本人承担管理员后台部分） |
-| 抽题编号 | 待填：以平台抽题记录与《选题确认单》上的题目编号为准 |
+| 抽题编号 | BN.22C |
 | 仓库地址 | https://github.com/start0406/javaee-cd-2026-24110741082-zhuziyao |
 | 主干分支 | `main`（可运行主干）、`dev`（集成）、`feature/功能名`（功能分支） |
 
@@ -53,7 +53,7 @@ javaee-cd-2026-24110741082-zhuziyao/
 │       ├── entity/              # 实体：Admin / Goods / Order / Report
 │       ├── dao/                 # 数据访问：AdminDao / GoodsDao / OrderDao / ReportDao
 │       ├── service/             # 业务规则：GoodsService（校验、状态流转）
-│       ├── servlet/             # 控制器：登录、商品、订单、举报、健康检查等 11 个 Servlet
+│       ├── servlet/             # 控制器：登录、商品、订单、举报、健康检查等 12 个 Servlet
 │       ├── filter/              # LoginFilter 登录拦截
 │       ├── exception/           # BizException 业务异常
 │       └── util/                # DBUtil 连接与配置读取
@@ -102,7 +102,7 @@ mvn clean package          # 产物：target/CampusSecondHand.war
 
 ## 六、数据库初始化说明
 
-- 库名 `campus_secondhand`，字符集 `utf8mb4`，引擎 `InnoDB`。
+- 库名 `javaee_cd_2026_24110741082`，字符集 `utf8mb4`，引擎 `InnoDB`。
 - 四张表：`admin`（管理员）、`goods`（商品）、`order`（订单）、`report`（举报）。
 - `goods.status`：`0` 待审核、`1` 已通过、`2` 已驳回、`3` 已下架（代码中另有 `4` 表示"管理员删除"，与字典存在偏差，已登记为 D-01）。
 - `report.status`：`0` 待处理、`1` 已核实、`2` 已驳回。
@@ -132,7 +132,7 @@ mvn clean package          # 产物：target/CampusSecondHand.war
 | [需求规格说明书](docs/需求/需求规格说明书.md) | 系统边界、角色权限、用例（主流程+异常流程）、功能与非功能需求、验收标准 |
 | [架构设计说明书](docs/设计/架构设计说明书.md) | 分层图、模块图、部署图、调用链、ADR 决策记录、与代码的已知偏差 |
 | [数据库设计说明书](docs/设计/数据库设计说明书.md) | E-R、表结构、字段字典、索引与约束、扩展性分析 |
-| [接口清单](docs/设计/接口清单.md) | 11 个 Servlet 的路径、方法、参数、返回、异常与错误提示 |
+| [接口清单](docs/设计/接口清单.md) | 12 个 Servlet 的路径、方法、参数、返回、异常与错误提示 |
 | [测试用例](docs/测试/测试用例.md) / [测试报告](docs/测试/测试报告.md) / [缺陷登记](docs/测试/缺陷登记.md) | 用例设计、执行记录、缺陷与回归 |
 | [部署说明](docs/部署说明.md) | 环境、构建、部署、验证、故障分支 |
 | [AI_LOG.md](AI_LOG.md) | AI 协作逐条留痕 |

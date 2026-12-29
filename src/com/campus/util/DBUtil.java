@@ -24,7 +24,7 @@ public class DBUtil {
         }
         DRIVER = pick("db.driver", "DB_DRIVER", p, "com.mysql.cj.jdbc.Driver");
         URL = pick("db.url", "DB_URL", p,
-                "jdbc:mysql://localhost:3306/campus_secondhand?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai");
+                "jdbc:mysql://localhost:3306/javaee_cd_2026_24110741082?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai");
         USER = pick("db.user", "DB_USER", p, "root");
         PASSWORD = pick("db.password", "DB_PASSWORD", p, "root");
 
