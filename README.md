@@ -29,7 +29,7 @@
 | 层 | 选型 | 说明 |
 | --- | --- | --- |
 | 语言/规范 | Java 8，Java EE 8（`javax.servlet.*`） | 课程要求不使用 `jakarta.*` |
-| Web 容器 | Tomcat 9.0.x | Tomcat 10+ 使用 `jakarta.*`，本项目 Servlet 无法加载 |
+| Web 容器 | Tomcat 9.0.85（建议固定此补丁版以便复现；同 9.0.x 补丁线的其他版本亦可） | Tomcat 10+ 使用 `jakarta.*`，本项目 Servlet 无法加载 |
 | 数据库 | MySQL 8.0（utf8mb4） | JDBC + `PreparedStatement`，不引入 ORM |
 | 视图 | JSP + JSTL/EL | 服务端渲染，配合 `LoginFilter` 统一拦截 |
 | 构建 | Maven（`war`） | 目录非标准 Maven 布局，`pom.xml` 已显式指定 `sourceDirectory`/`warSourceDirectory` |
@@ -72,7 +72,7 @@ javaee-cd-2026-24110741082-zhuziyao/
 
 ## 五、运行步骤
 
-环境前提：JDK 8 或 11、Tomcat 9.0.x、MySQL 8.0+、Maven 3.8+（可选）。
+环境前提：JDK 8 或 11、Tomcat 9.0.85（9.0.x 补丁线）、MySQL 8.0+、Maven 3.8+（可选）。
 
 ```bash
 # 1. 建库建表 + 初始化数据
