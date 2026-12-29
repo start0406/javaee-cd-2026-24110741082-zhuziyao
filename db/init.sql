@@ -35,6 +35,9 @@ CREATE TABLE goods (
 ) ENGINE=InnoDB;
 
 -- 订单表（order 为 MySQL 保留字，建表与查询均需加反引号）
+-- 外键策略：order/report 与 goods 之间为"逻辑外键"，不建物理 FK 约束；
+--           卖家/买家/举报人是平台外部用户，本系统不建 user 表，只存 id + 名称快照。
+--           取舍理由见 docs/设计/数据库设计说明书.md 第五节"设计取舍"。
 CREATE TABLE `order` (
   id INT PRIMARY KEY AUTO_INCREMENT,
   order_no VARCHAR(40) NOT NULL,
