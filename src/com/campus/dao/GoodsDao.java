@@ -100,6 +100,31 @@ public class GoodsDao {
         return 0;
     }
 
+    // 编辑已驳回(2)商品后重新提交审核：更新业务字段并把状态重置为 0(待审核)、清空审核信息
+    // 与 GoodsService.update 配合，实现"REJECTED 不能直接 -> APPROVED，须先修改内容"的状态机闭环
+    public int updateAndResubmit(Goods g) {
+        String sql = "UPDATE goods SET title=?,description=?,price=?,category=?,image=?,"
+                + "status=0, audit_reason=NULL, audit_time=NULL WHERE id=? AND status=2";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            ps.setString(1, g.getTitle());
+            ps.setString(2, g.getDescription());
+            ps.setDouble(3, g.getPrice());
+            ps.setString(4, g.getCategory());
+            ps.setString(5, g.getImage());
+            ps.setInt(6, g.getId());
+            return ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            DBUtil.close(conn, ps, null);
+        }
+        return 0;
+    }
+
     // 下架（软删除）：只允许 0(待审核)/1(已通过) 的商品被下架为 4(已删除)
     // 这里再做一次状态校验，防止绕过 Service 直接调 DAO 时改掉已驳回/已下架的数据
     public int delete(int id) {
