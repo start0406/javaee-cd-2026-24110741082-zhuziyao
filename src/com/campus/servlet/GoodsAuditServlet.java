@@ -22,9 +22,10 @@ public class GoodsAuditServlet extends HttpServlet {
         try {
             int id = Integer.parseInt(request.getParameter("id"));
             String action = request.getParameter("action");
-            int status = "pass".equals(action) ? 1 : 2;
+            int status = "pass".equals(action)
+                    ? GoodsService.STATUS_APPROVED : GoodsService.STATUS_REJECTED;
             String reason = "pass".equals(action) ? "审核通过" : request.getParameter("reason");
-            service.audit(id, status, reason);
+            service.auditGoods(id, status, reason);
         } catch (NumberFormatException e) {
             msg = "参数错误";
         } catch (BizException e) {
