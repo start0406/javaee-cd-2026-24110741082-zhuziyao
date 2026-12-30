@@ -35,8 +35,13 @@ public class HealthServlet extends HttpServlet {
             }
         }
 
+        // 成功：{"status":"UP","db":"CONNECTED","dbOk":true,"goods":9,...}
+        // 失败：{"status":"DOWN","db":"DISCONNECTED","dbOk":false,"goods":0,...,"error":"..."}
+        // db 字段用语义化字符串 CONNECTED/DISCONNECTED，与接口清单响应示例一致；
+        // 同时保留 dbOk 布尔与 goods/url/error 供程序化判断与排障
         out.print("{\"status\":\"" + (dbOk ? "UP" : "DOWN")
-                + "\",\"db\":" + dbOk
+                + "\",\"db\":\"" + (dbOk ? "CONNECTED" : "DISCONNECTED") + "\""
+                + ",\"dbOk\":" + dbOk
                 + ",\"goods\":" + goods
                 + ",\"url\":\"" + DBUtil.getUrl() + "\""
                 + (err.isEmpty() ? "" : ",\"error\":\"" + err.replace("\"", "'") + "\"")
