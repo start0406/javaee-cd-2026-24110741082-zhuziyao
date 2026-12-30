@@ -131,11 +131,35 @@
 | 未采纳 | AI 建议顺便把 `order` 表名改为 `orders` 以避免保留字：未采纳，改名会牵动 DAO SQL、初始化脚本与文档，且现状已用反引号处理，风险大于收益 |
 | 未执行 | 未在 Tomcat 9 容器内回归（本机无该容器），库名变更的页面级验证仍待部署后执行 |
 
+### A-011 2026-12-30：GoodsService 商品审核状态机设计与第 2 轮评语整改
+
+| 字段 | 内容 |
+| --- | --- |
+| 时间 | 2026-12-30 |
+| 工具 | Trae（DeepSeek-V4.1-Flash） |
+| 目的 | 回应第 2 轮评语"商品审核状态机未体现在 GoodsService 中"：引入状态常量与显式转换规则，禁止 `REJECTED → APPROVED` 直接通过；同时补齐 `db/data.sql` 测试数据、接口清单 `/health` 响应示例与 `LoginFilter` 白名单测试证据 |
+| 提示要点 | "设计二手商品审核状态机，包含待审核(PENDING)/已通过(APPROVED)/已驳回(REJECTED)/已下架(OFFLINE)/已删除(DELETED)状态；在 GoodsService 中用常量替代魔数并新增 auditGoods 方法集中状态转换规则；禁止从 REJECTED 直接改为 APPROVED，须先修改商品内容"；附现有 `GoodsService.java`、`GoodsDao.java`、`db/init.sql` 与需求 BR-01 |
+| AI 给出的状态转换建议 | ① 提炼 5 个状态常量 `STATUS_PENDING/APPROVED/REJECTED/OFFLINE/DELETED`；② 用 `canTransition(from,to)` 表达规则表，仅 `PENDING→APPROVED/REJECTED` 为真；③ `auditGoods` 对 `REJECTED→APPROVED` 给出专门提示"须先修改商品内容并重新提交审核"；④ 建议新增"驳回后编辑重新提交"链路使规则闭环；⑤ 建议把 `GoodsAuditServlet` 改为调用 `auditGoods` 并保留 `audit` 兼容方法 |
+| 最终采纳的方案 | 采纳 ①②③④⑤：在 `GoodsService` 落地常量 + `auditGoods` + `canTransition` + `statusText`；新增 `GoodsDao.updateAndResubmit`，由 `GoodsService.update` 判断旧状态为 `REJECTED` 时调用，把业务字段更新与 `status=0, audit_reason=NULL, audit_time=NULL` 一起写回，形成 `REJECTED → 编辑修改 → PENDING → 审核 → APPROVED` 闭环；`GoodsAuditServlet` 改调 `auditGoods` 并复用状态常量 |
+| 人工修改与验证 | AI 初稿未区分 `OFFLINE(3)`（举报核实下架）与 `DELETED(4)`（管理员下架软删除），人工按 `db/init.sql` 字典与 `GoodsDao.delete` 实际写入值补齐两常量；用 `javac` 编译 entity/exception/util/dao/service 五层，并对 8 组状态对做 `assert` 断言（见测试报告 V-07），`REJECTED→APPROVED` 断言为假、通过 |
+| 未采纳 | AI 建议把 `GoodsService.audit` 直接重命名为 `auditGoods` 并删除旧方法：未采纳，保留 `audit` 作为委托别名以降低回归风险，待答辩后清理 |
+| 未执行 | 仍未在 Tomcat 9 容器内做页面级回归（本机无该容器）；状态机页面交互待部署后执行 |
+
+### A-012 实验三分层重构范围补充说明（回应第 2 轮评语）
+
+| 字段 | 内容 |
+| --- | --- |
+| 时间 | 2026-12-30（补录说明，重构发生于实验三，2026 年 11 月） |
+| 工具 | 无（实验三报告明确不使用 AI，见 A-006） |
+| 目的 | 回应第 2 轮评语"实验三报告对应的分层重构代码未在提交信息中体现，建议补充说明重构范围" |
+| 重构范围 | 将早期"Servlet 内直接写 JDBC 与业务判断"的结构拆为 Controller–Service–DAO 三层：新增 `com.campus.service.GoodsService`（校验、状态流转、规则集中）与 `com.campus.dao.*`（SQL、参数绑定、结果集映射）；商品相关 5 个 Servlet（`GoodsList/Add/Edit/Delete/AuditServlet`）改为只做取参、调 Service、转发/重定向；新增 `BizException` 统一业务异常；`DBUtil` 承担连接与配置读取。订单与举报模块按架构文档 ADR-001/§三说明有意保持 Servlet→DAO 直连 |
+| 留痕方式 | 本轮按小提交粒度拆分并在提交信息中标注分层重构范围，与本条目及 `架构设计说明书.md` §二/§三对应 |
+
 ## 三、AI 使用边界说明
 
-1. 未使用 AI 生成整包项目；本仓库代码提交历史中的实现由本人完成，AI 用于文档起草、方案比选与缺陷审查。
+1. 未使用 AI 生成整包项目；本仓库代码提交历史中的实现由本人完成，AI 用于文档起草、方案比选、状态机设计与缺陷审查。
 2. 测试报告中的"未执行"项均如实标注，未用 AI 编造执行结果、测试数据或提交时序。
-3. 上述 A-001~A-010 的产出，本人均已逐段核对代码与文档一致性，能说明每处取舍理由；答辩时可接受任意追问。
+3. 上述 A-001~A-012 的产出，本人均已逐段核对代码与文档一致性，能说明每处取舍理由；答辩时可接受任意追问。
 
 ## 四、补录说明
 
