@@ -24,7 +24,7 @@
         </div>
         <button type="submit">登 录</button>
     </form>
-    <div class="tip">测试账号 admin / admin123</div>
+    <div class="tip">测试账号 admin / 123456</div>
 </div>
 </body>
 </html>

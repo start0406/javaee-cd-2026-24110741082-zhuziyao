@@ -95,16 +95,16 @@ mvn clean package          # 产物：target/CampusSecondHand.war
 | 检查项 | 地址 | 期望 |
 | --- | --- | --- |
 | 登录页 | `http://localhost:8080/CampusSecondHand/login.jsp` | 显示管理员登录表单 |
-| 健康检查 | `http://localhost:8080/CampusSecondHand/health` | `{"status":"UP","db":true,"goods":8,...}` |
+| 健康检查 | `http://localhost:8080/CampusSecondHand/health` | `{"status":"UP","db":"CONNECTED","dbOk":true,"goods":9,...}` |
 | 未登录拦截 | `http://localhost:8080/CampusSecondHand/goodsList` | 302 跳转 `login.jsp` |
 
-测试账号：`admin / admin123`（另有 `lizl / 123456`）。完整部署步骤、故障分支与非 IDE 验证记录见 [部署说明](docs/部署说明.md)。
+测试账号：`admin / 123456`（另有 `lizl / 123456`）。完整部署步骤、故障分支与非 IDE 验证记录见 [部署说明](docs/部署说明.md)。
 
 ## 六、数据库初始化说明
 
 - 库名 `javaee_cd_2026_24110741082`，字符集 `utf8mb4`，引擎 `InnoDB`。
 - 四张表：`admin`（管理员）、`goods`（商品）、`order`（订单）、`report`（举报）。
-- `goods.status`：`0` 待审核、`1` 已通过、`2` 已驳回、`3` 已下架（代码中另有 `4` 表示"管理员删除"，与字典存在偏差，已登记为 D-01）。
+- `goods.status`：`0` 待审核（`STATUS_PENDING`）、`1` 已通过（`STATUS_APPROVED`）、`2` 已驳回（`STATUS_REJECTED`）、`3` 已下架（`STATUS_OFFLINE`）、`4` 管理员软删除（`STATUS_DELETED`，与字典存在偏差，已登记为 D-01）。审核状态机（常量 + `canTransition`）集中在 `GoodsService`，禁止 `REJECTED → APPROVED` 直接通过，详见需求 BR-01。
 - `report.status`：`0` 待处理、`1` 已核实、`2` 已驳回。
 - `order` 是 MySQL 保留字，SQL 中必须写成 `` `order` ``。
 - 表结构与字段说明见 [数据库设计说明书](docs/设计/数据库设计说明书.md)。
@@ -118,6 +118,7 @@ mvn clean package          # 产物：target/CampusSecondHand.war
 | 代码补全、报错解释、语法与 API 查询 | Trae（DeepSeek-V4.1-Flash）、VS Code AI 插件 | 在 README 声明即可（L1） | 本节 |
 | 文档骨架生成、文档措辞与结构整理、需求清单补盲、建库脚本拆分 | Trae（DeepSeek-V4.1-Flash） | 逐条记录（L2） | [AI_LOG.md](AI_LOG.md) |
 | 架构方案比选、数据库与接口设计草案 | Trae（DeepSeek-V4.1-Flash） | 逐条记录并说明修改（L2） | [AI_LOG.md](AI_LOG.md) |
+| 业务状态机设计（商品审核状态常量与转换规则） | Trae（DeepSeek-V4.1-Flash） | 逐条记录并说明修改（L2） | [AI_LOG.md](AI_LOG.md) A-011 |
 
 声明要点：
 
